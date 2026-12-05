@@ -2,6 +2,7 @@ import { site } from '@/content/site';
 import { EarlierExplorations } from './EarlierExplorations';
 import { GoingCard } from './GoingCard';
 import { MimeeqCard } from './MimeeqCard';
+import { MimeeqFrontends } from './MimeeqFrontends';
 import { StoreCard } from './StoreCard';
 import { Dek, Header, Heading, Kicker, Projects, Section } from './WorkSection.styles';
 
@@ -15,6 +16,7 @@ export const WorkSection = () => (
       <Dek>{work.dek.desktop}</Dek>
     </Header>
     <MimeeqCard />
+    <MimeeqFrontends />
     <Projects>
       <GoingCard />
       <StoreCard />

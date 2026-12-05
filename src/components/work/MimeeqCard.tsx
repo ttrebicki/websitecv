@@ -74,11 +74,6 @@ export const MimeeqCard = () => (
         <ProjectLink href={mimeeq.link.href} rel={EXTERNAL_REL} target="_blank">
           {mimeeq.link.label}
         </ProjectLink>
-        {mimeeq.examples.map((example) => (
-          <ProjectLink key={example.href} href={example.href} rel={EXTERNAL_REL} target="_blank">
-            {example.label}
-          </ProjectLink>
-        ))}
       </Links>
     </Copy>
     <Diagrams>
