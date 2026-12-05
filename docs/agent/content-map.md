@@ -226,9 +226,9 @@ Page 2 repeats the name and role only.
 
 `Front-end Developer | Mimeeq` — `Oct 2025 - Present | Remote`
 
-- `Built custom client frontends and product features, including a product translation system, a trash and recovery system, and a revisions system. Responsibilities spanned client-specific interfaces and shared product capabilities.`
-- `Refactored authentication and contributed simple backend scripts alongside frontend delivery.`
-- `Used AI-assisted coding to accelerate development; orchestrated and reviewed multi-agent coding work, checking proposed changes before integrating them. Treated generated code as work to review, not as an automatically accepted result.`
+- `Built shared product systems: a translation system, a trash and recovery system, and a revisions system.`
+- `Delivered custom client frontends, refactored authentication, and contributed small backend scripts alongside the interface work.`
+- `Used AI-assisted development to move faster, and reviewed every generated change before integrating it.`
 
 `Front End / Full Stack Developer | Going / Empik Bilety` — `Apr 2021 - Oct 2025`
 
