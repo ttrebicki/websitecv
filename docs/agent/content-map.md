@@ -63,7 +63,7 @@ Title: `The features behind the front end.`
 
 Body: `Shared product systems behind the client frontends.`
 
-The client-frontend examples sit in the next block, not in this paragraph. Kicker `CLIENT FRONTENDS / AT MIMEEQ`, title `Built around the product.` Desktop aside only: `Client-specific interfaces.` / `Shared product foundations.` On desktop, Koala and Schenker sit side by side. On mobile, Koala is above Schenker. Each case is a laptop mockup, then an eyebrow, title, body, delivery and technology, a rule, and the link.
+The client-frontend examples sit in the next block, not in this paragraph. Kicker `CLIENT FRONTENDS / AT MIMEEQ`, title `Built around the product.` Desktop aside only: `Client-specific interfaces.` / `Shared product foundations.` On desktop, Koala and Schenker sit side by side on the page background. On mobile, Koala is above Schenker, also on the page background. Only each laptop mockup has its own rounded field. Each case is that mockup, then an eyebrow, title, body, delivery and technology, a rule, and the link.
 
 Koala eyebrow `3D SOFA CONFIGURATOR`. Body: `A bespoke frontend around the 3D sofa configurator, extended for the client, including WebGL features in Babylon.js. The configurator is integrated with Shopify.` Delivery, both sizes: `Custom client frontend`. Technology, desktop: `Stencil.js / Babylon.js / WebGL`. Technology, mobile: `Babylon.js / WebGL`.
 

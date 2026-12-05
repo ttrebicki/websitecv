@@ -77,12 +77,9 @@ const enterOnce = css`
 `;
 
 export const Article = styled.article`
-  background: var(--card);
-  border-radius: ${fluid(10, 12)};
   display: grid;
-  gap: ${fluid(28, 40)};
+  gap: ${fluid(28, 32)};
   margin-bottom: ${fluid(44, 64)};
-  padding: ${fluid(20, 40)};
 `;
 
 export const Header = styled.header`
@@ -102,7 +99,7 @@ export const Header = styled.header`
 
 export const Heading = styled.div`
   display: grid;
-  gap: ${fluid(12, 16)};
+  gap: 16px;
   min-width: 0;
 
   ${TWO_COL} {
@@ -148,7 +145,7 @@ export const AsideLine = styled.p`
 
 export const Clients = styled.div`
   display: grid;
-  gap: ${fluid(28, 32)};
+  gap: ${fluid(44, 32)};
 
   ${TWO_COL} {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -157,8 +154,8 @@ export const Clients = styled.div`
 `;
 
 export const Client = styled.div<{ $later?: boolean }>`
-  display: grid;
-  gap: ${fluid(12, 16)};
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   animation-name: ${caseRise};
   ${enterOnce}
@@ -167,6 +164,17 @@ export const Client = styled.div<{ $later?: boolean }>`
     css`
       animation-range: entry 8% entry 42%;
     `}
+`;
+
+export const Details = styled.div`
+  display: grid;
+  gap: 16px;
+  padding-top: ${fluid(20, 24)};
+`;
+
+export const TitleBlock = styled.div`
+  display: grid;
+  gap: 12px;
 `;
 
 export const Shot = styled(Image)<{ $idle?: boolean }>`
@@ -188,14 +196,14 @@ export const Eyebrow = styled.p`
   font-size: ${fluid(10, 11)};
   font-weight: 500;
   line-height: ${fluid(14.5, 15.95)};
-  margin: ${fluid(8, 8)} 0 0;
+  margin: 0;
 `;
 
 export const ClientTitle = styled.h4`
   font-family: var(--font-display);
-  font-size: ${fluid(28, 36)};
+  font-size: ${fluid(31, 36)};
   font-weight: 500;
-  line-height: ${fluid(32, 40.32)};
+  line-height: ${fluid(34.72, 40.32)};
   margin: 0;
 `;
 
@@ -211,7 +219,7 @@ export const Body = styled.p`
 export const Facts = styled.div`
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: ${fluid(16, 32)};
+  gap: ${fluid(18, 32)};
 `;
 
 export const Fact = styled.div`
@@ -232,9 +240,9 @@ export const FactLabel = styled.p`
 const factValue = css`
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: ${fluid(14, 15)};
+  font-size: ${fluid(13, 15)};
   font-weight: 500;
-  line-height: ${fluid(20, 21.75)};
+  line-height: ${fluid(18.85, 21.75)};
   margin: 0;
 `;
 

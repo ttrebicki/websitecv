@@ -8,6 +8,7 @@ import {
   Clients,
   ClientTitle,
   DesktopValue,
+  Details,
   Eyebrow,
   Fact,
   FactLabel,
@@ -20,6 +21,7 @@ import {
   Rule,
   Shot,
   Title,
+  TitleBlock,
 } from './MimeeqFrontends.styles';
 
 const frontends = site.work.mimeeq.frontends;
@@ -57,25 +59,29 @@ export const MimeeqFrontends = () => (
             src={client.image.src}
             width={client.image.width}
           />
-          <Eyebrow>{client.eyebrow}</Eyebrow>
-          <ClientTitle>{client.title}</ClientTitle>
-          <Body>{client.body}</Body>
-          <Facts>
-            <Fact>
-              <FactLabel>DELIVERY</FactLabel>
-              <DesktopValue>{client.delivery.desktop}</DesktopValue>
-              <MobileValue>{client.delivery.mobile}</MobileValue>
-            </Fact>
-            <Fact>
-              <FactLabel>TECHNOLOGY</FactLabel>
-              <DesktopValue>{client.technology.desktop}</DesktopValue>
-              <MobileValue>{client.technology.mobile}</MobileValue>
-            </Fact>
-          </Facts>
-          <Rule />
-          <ProjectLink href={client.link.href} rel={EXTERNAL_REL} target="_blank">
-            {client.link.label}
-          </ProjectLink>
+          <Details>
+            <TitleBlock>
+              <Eyebrow>{client.eyebrow}</Eyebrow>
+              <ClientTitle>{client.title}</ClientTitle>
+            </TitleBlock>
+            <Body>{client.body}</Body>
+            <Facts>
+              <Fact>
+                <FactLabel>DELIVERY</FactLabel>
+                <DesktopValue>{client.delivery.desktop}</DesktopValue>
+                <MobileValue>{client.delivery.mobile}</MobileValue>
+              </Fact>
+              <Fact>
+                <FactLabel>TECHNOLOGY</FactLabel>
+                <DesktopValue>{client.technology.desktop}</DesktopValue>
+                <MobileValue>{client.technology.mobile}</MobileValue>
+              </Fact>
+            </Facts>
+            <Rule />
+            <ProjectLink href={client.link.href} rel={EXTERNAL_REL} target="_blank">
+              {client.link.label}
+            </ProjectLink>
+          </Details>
         </Client>
       ))}
     </Clients>
