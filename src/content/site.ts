@@ -9,6 +9,9 @@ export const siteUrl = configuredSiteUrl.replace(/\/$/, '');
 
 export const siteTitle = 'Tomasz Trębicki';
 
+/** New query so a browser cannot reuse a CV saved under the bare /cv.pdf address. */
+export const cvHref = '/cv.pdf?v=8f94b13';
+
 export const heroLead =
   'I’m Tomasz. I turn complex product problems into thoughtful interfaces—and find better ways to build them.';
 
@@ -70,7 +73,7 @@ export const site = {
     },
     secondary: {
       label: 'Download CV ↓',
-      href: '/cv.pdf',
+      href: cvHref,
     },
     now: 'CURRENTLY AT MIMEEQ',
     nowBody: 'Custom interfaces. Core product systems.',
@@ -91,17 +94,17 @@ export const site = {
         { label: 'Work', href: '#work' },
         { label: 'About', href: '#about' },
         { label: 'Contact', href: '#contact' },
-        { label: 'CV ↗', href: '/cv.pdf' },
+        { label: 'CV ↗', href: cvHref },
       ],
     },
     mobile: {
       name: 'tomasz trębicki',
-      cv: { label: 'CV ↓', href: '/cv.pdf' },
+      cv: { label: 'CV ↓', href: cvHref },
     },
   },
   footer: {
     copyright: '© 2026 TOMASZ TRĘBICKI',
-    download: { label: 'DOWNLOAD CV ↓', href: '/cv.pdf' },
+    download: { label: 'DOWNLOAD CV ↓', href: cvHref },
     end: {
       desktop: 'BACK TO TOP ↑',
       mobile: 'TOP ↑',
