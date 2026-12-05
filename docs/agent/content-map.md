@@ -235,7 +235,7 @@ Page 2 repeats the name and role only.
 `Front-end Developer | Mimeeq` — `Oct 2025 - Present | Remote`
 
 - `Built shared product systems: a translation system, a trash and recovery system, a revisions system, and a refactored authentication flow.`
-- `Delivered custom client frontends. For Koala, built a bespoke frontend around the 3D sofa configurator and extended it for the client, including WebGL features in Babylon.js. The configurator is integrated with Shopify. For Schenker, wrote a new configurator mostly from scratch in Stencil.js, on parts of the Mimeeq product, also integrated with Shopify. The client sets products and prices, so that frontend runs without a developer.`
+- `Delivered custom client frontends, both integrated with Shopify. For Koala, built a bespoke Stencil.js frontend around the 3D sofa configurator and extended it for the client, including WebGL features in Babylon.js. For Schenker, wrote a new configurator mostly from scratch in Stencil.js, on parts of the Mimeeq product. The client sets products and prices, so that frontend runs without a developer.`
 - `Contributed small backend scripts alongside the product work.`
 - `Worked in AI-assisted and agentic development workflows, contributed to improving them, and can apply that experience in product delivery.`
 
