@@ -15,7 +15,7 @@ const { nav } = site;
 const TOP_ID = 'top';
 
 const Nav = () => (
-  <NavRoot id={TOP_ID}>
+  <NavRoot id={TOP_ID} aria-label="Site">
     <BrandCluster>
       <Name>{nav.mobile.name}</Name>
       <DesktopBrand>{nav.desktop.brand}</DesktopBrand>

@@ -10,11 +10,10 @@ import Toolkit from '@/components/toolkit/Toolkit';
 import { WorkSection } from '@/components/work/WorkSection';
 
 const HomePage = () => (
-  <main>
+  <>
     <SkipLink />
     <Nav />
-    {/* Skip target starts after the nav so keyboard users bypass it. */}
-    <div id="content" tabIndex={-1}>
+    <main id="content" tabIndex={-1}>
       <Hero />
       <WorkSection />
       <Practice />
@@ -22,9 +21,9 @@ const HomePage = () => (
       <Toolkit />
       <Experience />
       <Contact />
-      <Footer />
-    </div>
-  </main>
+    </main>
+    <Footer />
+  </>
 );
 
 export default HomePage;

@@ -2,7 +2,10 @@
 
 export const LOCAL_SITE_URL = 'http://localhost:3000';
 
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || LOCAL_SITE_URL;
+const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL || LOCAL_SITE_URL;
+
+/** No trailing slash, so sitemap and robots never produce a double slash. */
+export const siteUrl = configuredSiteUrl.replace(/\/$/, '');
 
 export const siteTitle = 'Tomasz Trębicki';
 
