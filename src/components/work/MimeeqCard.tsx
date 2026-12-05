@@ -19,6 +19,7 @@ import {
   MobileKicker,
   MobilePanel,
   MobileRole,
+  Links,
   Pair,
   PairList,
   Panel,
@@ -69,9 +70,14 @@ export const MimeeqCard = () => (
         <RoleValue>{mimeeq.role.desktop.value}</RoleValue>
         <MobileRole>{mimeeq.role.mobile}</MobileRole>
       </RoleBlock>
-      <ProjectLink href={mimeeq.link.href} rel={EXTERNAL_REL} target="_blank">
-        {mimeeq.link.label}
-      </ProjectLink>
+      <Links>
+        <ProjectLink href={mimeeq.link.href} rel={EXTERNAL_REL} target="_blank">
+          {mimeeq.link.label}
+        </ProjectLink>
+        <ProjectLink href={mimeeq.example.href} rel={EXTERNAL_REL} target="_blank">
+          {mimeeq.example.label}
+        </ProjectLink>
+      </Links>
     </Copy>
     <Diagrams>
       <DesktopFigure>

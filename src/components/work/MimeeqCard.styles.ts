@@ -178,6 +178,14 @@ export const MobileRole = styled.p`
   }
 `;
 
+export const Links = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: ${fluid(0, 4)};
+  grid-area: link;
+`;
+
 export const ProjectLink = styled.a`
   align-items: center;
   color: var(--ink);
@@ -186,7 +194,6 @@ export const ProjectLink = styled.a`
   font-size: ${fluid(13, 14)};
   font-weight: 500;
   line-height: ${fluid(18.85, 20.3)};
-  grid-area: link;
   min-height: 44px;
   text-decoration: none;
   width: fit-content;
