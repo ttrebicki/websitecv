@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 
 /** Fluid px between the 390 and 1440 frames. Handles values that shrink as the viewport grows. */
 const fluid = (at390: number, at1440: number) => {
@@ -38,6 +38,21 @@ export const Kicker = styled.p`
   line-height: ${fluid(14.5, 17.4)};
 `;
 
+/** Contact title rises 16px, overshoots by 2px, and settles once as the section enters. */
+const headingSettle = keyframes`
+  from {
+    transform: translateY(16px);
+  }
+
+  70% {
+    transform: translateY(-2px);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+`;
+
 export const Heading = styled.h2`
   margin: ${fluid(28, 34)} 0 0;
   max-width: ${fluid(348, 1080)};
@@ -45,6 +60,13 @@ export const Heading = styled.h2`
   font-size: ${fluid(43, 100)};
   font-weight: 500;
   line-height: ${fluid(44.29, 101)};
+  animation: ${headingSettle} 0.85s ease-out both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 30%;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 `;
 
 export const HeadingRest = styled.span`

@@ -63,7 +63,13 @@ Title: `The features behind the front end.`
 
 Body: `Shared product systems behind the client frontends.`
 
-The client-frontend examples sit in the next block, not in this paragraph. Kicker `CLIENT FRONTENDS`, title `Built around the product.` Koala, then Schenker underneath. Koala: `A bespoke frontend around the 3D sofa configurator, extended for the client, including WebGL features in Babylon.js.` Schenker: `A new configurator, written mostly from scratch in Stencil.js on parts of the Mimeeq product. The client sets products and prices, so it runs without a developer.` Links: `Koala configurator ↗` and `Schenker configurator ↗`. Koala uses only the desktop screenshot, with the dark top edge cropped off.
+The client-frontend examples sit in the next block, not in this paragraph. Kicker `CLIENT FRONTENDS / AT MIMEEQ`, title `Built around the product.` Desktop aside only: `Client-specific interfaces.` / `Shared product foundations.` Koala, then Schenker underneath. Each case is a laptop mockup, then an eyebrow, title, body, delivery and technology, a rule, and the link.
+
+Koala eyebrow `3D SOFA CONFIGURATOR`. Body: `A bespoke frontend around the 3D sofa configurator, extended for the client, including WebGL features in Babylon.js. The configurator is integrated with Shopify.` Delivery, both sizes: `Custom client frontend`. Technology, desktop: `Stencil.js / Babylon.js / WebGL`. Technology, mobile: `Babylon.js / WebGL`.
+
+Schenker eyebrow `PRODUCT CONFIGURATOR`. Body: `A new configurator, written mostly from scratch in Stencil.js on parts of the Mimeeq product. The client sets products and prices, so it runs without a developer. The configurator is integrated with Shopify.` Delivery, desktop: `Custom client frontend`. Delivery, mobile: `Mostly from scratch`. Technology, desktop: `Stencil.js`. Technology, mobile: `Stencil.js / Mimeeq`.
+
+Links: `Koala configurator ↗` and `Schenker configurator ↗`.
 
 Desktop capability line: `Translations · Trash & recovery · Revisions` / `Authentication refactor · Backend scripting`.
 
@@ -198,9 +204,11 @@ Mobile joins the first role as `Front-end Developer · Remote` and omits `Warsaw
 
 ## Motion
 
-Annotation on `6:2` and `6:14`: play once on entry. Disable the asterisk turn and the headline entrance offset when `prefers-reduced-motion` is set. Animate only transform and opacity. Do not loop, even though the Figma timeline on `6:29` and `6:35` is set to repeat.
+The Figma timeline is one 4.6s loop. On the site, entrances play once and the idle image gestures keep looping, because those gestures sit in the middle of the loop. `prefers-reduced-motion` turns every one of these off. Animate only transform and opacity.
 
-Headline rises 14px and settles. The asterisk turns, overshoots, and settles in about 1.6 seconds.
+Headline rises 14px and settles once. The asterisk turns, overshoots, and settles once in about 1.6 seconds. Neither loops.
+
+Client-work heading fades up from 12px. Each case study rises from 24px, overshoots by 2px, and settles. The Koala laptop scales to 1.012 and back on a 4.6s loop. The Going image lifts 7px and rotates −0.6°. The store image lifts 6px and rotates 0.5°. The contact heading rises from 16px, overshoots by 2px, and settles once.
 
 ## CV, `/cv.pdf`
 
@@ -227,7 +235,7 @@ Page 2 repeats the name and role only.
 `Front-end Developer | Mimeeq` — `Oct 2025 - Present | Remote`
 
 - `Built shared product systems: a translation system, a trash and recovery system, a revisions system, and a refactored authentication flow.`
-- `Delivered custom client frontends. For Koala, built a bespoke frontend around the 3D sofa configurator and extended it for the client, including WebGL features in Babylon.js. For Schenker, wrote a new configurator mostly from scratch in Stencil.js, on parts of the Mimeeq product. Clients set the products, prices and the rest of the configuration themselves, so these frontends run without a developer.`
+- `Delivered custom client frontends. For Koala, built a bespoke frontend around the 3D sofa configurator and extended it for the client, including WebGL features in Babylon.js. The configurator is integrated with Shopify. For Schenker, wrote a new configurator mostly from scratch in Stencil.js, on parts of the Mimeeq product, also integrated with Shopify. The client sets products and prices, so that frontend runs without a developer.`
 - `Contributed small backend scripts alongside the product work.`
 - `Worked in AI-assisted and agentic development workflows, contributed to improving them, and can apply that experience in product delivery.`
 

@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 
 /** 390px uses the min; 1440px uses the max. Values in between track the viewport. */
 const fluid = (at390: number, at1440: number) => {
@@ -44,6 +44,25 @@ export const MediaLabel = styled.p`
   }
 `;
 
+/** Gentle lift from the Figma timeline. Loops because the gesture sits in the middle of the 4.6s loop. */
+const goingFloat = keyframes`
+  0%,
+  25% {
+    transform: translateY(0) rotate(0deg);
+    animation-timing-function: ease-in-out;
+  }
+
+  53.26% {
+    transform: translateY(-7px) rotate(-0.6deg);
+    animation-timing-function: ease-in-out;
+  }
+
+  84.78%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+`;
+
 export const MediaImage = styled(Image)`
   display: block;
   height: auto;
@@ -51,6 +70,12 @@ export const MediaImage = styled(Image)`
   object-fit: contain;
   width: auto;
   max-width: 100%;
+  transform-origin: 50% 50%;
+  animation: ${goingFloat} 4.6s ease-out infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 `;
 
 export const Kicker = styled.p`

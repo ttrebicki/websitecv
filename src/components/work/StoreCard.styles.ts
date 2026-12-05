@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 
 /** 390px uses the min; 1440px uses the max. Values in between track the viewport. */
 const fluid = (at390: number, at1440: number) => {
@@ -44,6 +44,25 @@ export const MediaLabel = styled.p`
   }
 `;
 
+/** Slight lift and tilt from the Figma timeline, looping with the other project images. */
+const storeFloat = keyframes`
+  0%,
+  29.35% {
+    transform: translateY(0) rotate(0deg);
+    animation-timing-function: ease-in-out;
+  }
+
+  57.61% {
+    transform: translateY(-6px) rotate(0.5deg);
+    animation-timing-function: ease-in-out;
+  }
+
+  89.13%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+`;
+
 export const MediaImage = styled(Image)`
   display: block;
   height: auto;
@@ -51,6 +70,12 @@ export const MediaImage = styled(Image)`
   object-fit: contain;
   width: auto;
   max-width: 100%;
+  transform-origin: 50% 50%;
+  animation: ${storeFloat} 4.6s ease-out infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 `;
 
 export const Kicker = styled.p`

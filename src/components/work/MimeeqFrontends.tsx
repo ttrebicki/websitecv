@@ -1,46 +1,81 @@
-import { images, site } from '@/content/site';
+import { site } from '@/content/site';
 import {
   Article,
+  Aside,
+  AsideLine,
   Body,
   Client,
   Clients,
   ClientTitle,
+  DesktopValue,
+  Eyebrow,
+  Fact,
+  FactLabel,
+  Facts,
+  Header,
+  Heading,
   Kicker,
+  MobileValue,
   ProjectLink,
+  Rule,
   Shot,
   Title,
 } from './MimeeqFrontends.styles';
 
 const frontends = site.work.mimeeq.frontends;
-const desktopShot = images.koalaDesktop;
+const SHOT_SIZES = '(min-width: 900px) 70vw, 90vw';
 const EXTERNAL_REL = 'noreferrer';
+
+const cases = [
+  { id: 'koala', client: frontends.koala, idle: true, later: false },
+  { id: 'schenker', client: frontends.schenker, idle: false, later: true },
+] as const;
 
 export const MimeeqFrontends = () => (
   <Article>
-    <Kicker>{frontends.kicker}</Kicker>
-    <Title>{frontends.title}</Title>
+    <Header>
+      <Heading>
+        <Kicker>{frontends.kicker}</Kicker>
+        <Title>{frontends.title}</Title>
+      </Heading>
+      <Aside>
+        {frontends.aside.desktop.map((line) => (
+          <AsideLine key={line}>{line}</AsideLine>
+        ))}
+      </Aside>
+    </Header>
     <Clients>
-      <Client>
-        <Shot
-          alt={desktopShot.alt}
-          height={desktopShot.height}
-          sizes="(min-width: 900px) 70vw, 90vw"
-          src={desktopShot.src}
-          width={desktopShot.width}
-        />
-        <ClientTitle>{frontends.koala.title}</ClientTitle>
-        <Body>{frontends.koala.body}</Body>
-        <ProjectLink href={frontends.koala.link.href} rel={EXTERNAL_REL} target="_blank">
-          {frontends.koala.link.label}
-        </ProjectLink>
-      </Client>
-      <Client>
-        <ClientTitle>{frontends.schenker.title}</ClientTitle>
-        <Body>{frontends.schenker.body}</Body>
-        <ProjectLink href={frontends.schenker.link.href} rel={EXTERNAL_REL} target="_blank">
-          {frontends.schenker.link.label}
-        </ProjectLink>
-      </Client>
+      {cases.map(({ id, client, idle, later }) => (
+        <Client key={id} $later={later}>
+          <Shot
+            $idle={idle}
+            alt={client.image.alt}
+            height={client.image.height}
+            sizes={SHOT_SIZES}
+            src={client.image.src}
+            width={client.image.width}
+          />
+          <Eyebrow>{client.eyebrow}</Eyebrow>
+          <ClientTitle>{client.title}</ClientTitle>
+          <Body>{client.body}</Body>
+          <Facts>
+            <Fact>
+              <FactLabel>DELIVERY</FactLabel>
+              <DesktopValue>{client.delivery.desktop}</DesktopValue>
+              <MobileValue>{client.delivery.mobile}</MobileValue>
+            </Fact>
+            <Fact>
+              <FactLabel>TECHNOLOGY</FactLabel>
+              <DesktopValue>{client.technology.desktop}</DesktopValue>
+              <MobileValue>{client.technology.mobile}</MobileValue>
+            </Fact>
+          </Facts>
+          <Rule />
+          <ProjectLink href={client.link.href} rel={EXTERNAL_REL} target="_blank">
+            {client.link.label}
+          </ProjectLink>
+        </Client>
+      ))}
     </Clients>
   </Article>
 );

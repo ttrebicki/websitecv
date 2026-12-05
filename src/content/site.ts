@@ -37,11 +37,17 @@ export const images = {
     width: 1200,
     height: 1723,
   },
-  koalaDesktop: {
-    src: '/images/koala-desktop.webp',
-    alt: 'Koala sofa configurator',
-    width: 1024,
-    height: 580,
+  koalaLaptop: {
+    src: '/images/koala-laptop.webp',
+    alt: 'Koala sofa configurator on a laptop',
+    width: 1376,
+    height: 768,
+  },
+  schenkerLaptop: {
+    src: '/images/schenker-laptop.webp',
+    alt: 'Schenker product configurator on a laptop',
+    width: 720,
+    height: 402,
   },
 } as const;
 
@@ -143,23 +149,47 @@ export const site = {
         href: 'https://mimeeq.com/',
       },
       frontends: {
-        kicker: 'CLIENT FRONTENDS',
+        kicker: 'CLIENT FRONTENDS / AT MIMEEQ',
         title: 'Built around the product.',
+        aside: {
+          desktop: ['Client-specific interfaces.', 'Shared product foundations.'],
+          mobile: null,
+        },
         koala: {
+          eyebrow: '3D SOFA CONFIGURATOR',
           title: 'Koala',
-          body: 'A bespoke frontend around the 3D sofa configurator, extended for the client, including WebGL features in Babylon.js.',
+          body: 'A bespoke frontend around the 3D sofa configurator, extended for the client, including WebGL features in Babylon.js. The configurator is integrated with Shopify.',
+          delivery: {
+            desktop: 'Custom client frontend',
+            mobile: 'Custom client frontend',
+          },
+          technology: {
+            desktop: 'Stencil.js / Babylon.js / WebGL',
+            mobile: 'Babylon.js / WebGL',
+          },
           link: {
             label: 'Koala configurator ↗',
             href: 'https://au.koala.com/products/tamarama-modular-sofa-configurator?variantCode=TMRM-2&shortCode=M_JUROM4M&finishScreen=1&isModular=true',
           },
+          image: images.koalaLaptop,
         },
         schenker: {
+          eyebrow: 'PRODUCT CONFIGURATOR',
           title: 'Schenker',
-          body: 'A new configurator, written mostly from scratch in Stencil.js on parts of the Mimeeq product. The client sets products and prices, so it runs without a developer.',
+          body: 'A new configurator, written mostly from scratch in Stencil.js on parts of the Mimeeq product. The client sets products and prices, so it runs without a developer. The configurator is integrated with Shopify.',
+          delivery: {
+            desktop: 'Custom client frontend',
+            mobile: 'Mostly from scratch',
+          },
+          technology: {
+            desktop: 'Stencil.js',
+            mobile: 'Stencil.js / Mimeeq',
+          },
           link: {
             label: 'Schenker configurator ↗',
             href: 'https://bestware.com/products/xmg-neo-16-m26?variantCode=10302826%3DConfig-b16%26Display-b7%26GPU-b4%26Prozessor-b1%26Memory-f21%26M2SSD1-n2%26M2SSD2-a1%26WiFi-a5%26Tastatursprache-a34%26OperatingSystem-b1%26Warranty-b1%26Garantie-a1%26Schnellreparatur-a1%26Sleeves-a1%26Taschen-a1%26Ruckscke-a1%26Trolley-a1%26GamingMouse-a1%26OfficeMouse-a1%26MechanicalKeyboard-a1%26MembraneKeyboard-a1%26Headsets-c1%26Banners-a2%26Stromkabel-a1%26USBCzuDP-a1%26MiniDPzuDisplayPort-a1%26Wasserkhlung-b1%26GamingController-a1%26TreiberUSBStick-b1%26Mauspad-a1%26ffnungstool-a1%26XMGFlaschenffnerkostenfrei-a1%26WindowsAnpassung-a1%26Logo-a1',
           },
+          image: images.schenkerLaptop,
         },
       },
       diagramCaption: {
@@ -450,7 +480,7 @@ export const cv = {
         meta: 'Oct 2025 - Present | Remote',
         bullets: [
           'Built shared product systems: a translation system, a trash and recovery system, a revisions system, and a refactored authentication flow.',
-          'Delivered custom client frontends. For Koala, built a bespoke frontend around the 3D sofa configurator and extended it for the client, including WebGL features in Babylon.js. For Schenker, wrote a new configurator mostly from scratch in Stencil.js, on parts of the Mimeeq product. The client sets products and prices, so that frontend runs without a developer.',
+          'Delivered custom client frontends. For Koala, built a bespoke frontend around the 3D sofa configurator and extended it for the client, including WebGL features in Babylon.js. The configurator is integrated with Shopify. For Schenker, wrote a new configurator mostly from scratch in Stencil.js, on parts of the Mimeeq product, also integrated with Shopify. The client sets products and prices, so that frontend runs without a developer.',
           'Contributed small backend scripts alongside the product work.',
           'Worked in AI-assisted and agentic development workflows, contributed to improving them, and can apply that experience in product delivery.',
         ],
