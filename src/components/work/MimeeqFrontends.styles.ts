@@ -148,7 +148,12 @@ export const AsideLine = styled.p`
 
 export const Clients = styled.div`
   display: grid;
-  gap: ${fluid(40, 56)};
+  gap: ${fluid(28, 32)};
+
+  ${TWO_COL} {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
 `;
 
 export const Client = styled.div<{ $later?: boolean }>`

@@ -38,16 +38,16 @@ export const images = {
     height: 1723,
   },
   koalaLaptop: {
-    src: '/images/koala-laptop.webp',
+    src: '/images/koala-laptop.png',
     alt: 'Koala sofa configurator on a laptop',
-    width: 1376,
-    height: 768,
+    width: 1280,
+    height: 726,
   },
   schenkerLaptop: {
-    src: '/images/schenker-laptop.webp',
+    src: '/images/schenker-laptop.png',
     alt: 'Schenker product configurator on a laptop',
-    width: 720,
-    height: 402,
+    width: 1280,
+    height: 726,
   },
 } as const;
 

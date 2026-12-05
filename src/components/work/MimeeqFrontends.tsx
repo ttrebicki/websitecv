@@ -23,7 +23,8 @@ import {
 } from './MimeeqFrontends.styles';
 
 const frontends = site.work.mimeeq.frontends;
-const SHOT_SIZES = '(min-width: 900px) 70vw, 90vw';
+const SHOT_SIZES = '(min-width: 900px) 40vw, 90vw';
+const SHOT_QUALITY = 100;
 const EXTERNAL_REL = 'noreferrer';
 
 const cases = [
@@ -51,6 +52,7 @@ export const MimeeqFrontends = () => (
             $idle={idle}
             alt={client.image.alt}
             height={client.image.height}
+            quality={SHOT_QUALITY}
             sizes={SHOT_SIZES}
             src={client.image.src}
             width={client.image.width}
