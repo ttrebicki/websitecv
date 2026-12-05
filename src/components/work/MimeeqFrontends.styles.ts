@@ -8,8 +8,6 @@ const fluid = (at390: number, at1440: number) => {
   return `clamp(${low}px, calc(${at390}px + ${at1440 - at390} * ((100vw - 390px) / 1050)), ${high}px)`;
 };
 
-const TWO_COL = '@media (min-width: 900px)';
-
 export const Article = styled.article`
   background: var(--card);
   border-radius: ${fluid(10, 12)};
@@ -36,39 +34,15 @@ export const Title = styled.h3`
   margin: 0;
 `;
 
-export const Note = styled.p`
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: ${fluid(16, 18)};
-  line-height: ${fluid(23.2, 27)};
-  margin: 0;
-  max-width: 46rem;
-`;
-
 export const Clients = styled.div`
   display: grid;
-  gap: ${fluid(28, 40)};
-
-  ${TWO_COL} {
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr);
-    align-items: start;
-  }
+  gap: ${fluid(32, 48)};
 `;
 
 export const Client = styled.div`
   display: grid;
   gap: ${fluid(12, 16)};
   min-width: 0;
-`;
-
-export const Shots = styled.div`
-  display: grid;
-  gap: ${fluid(12, 16)};
-
-  ${TWO_COL} {
-    grid-template-columns: minmax(0, 1.5fr) minmax(8rem, 0.55fr);
-    align-items: start;
-  }
 `;
 
 export const Shot = styled(Image)`

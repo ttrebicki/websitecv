@@ -63,7 +63,7 @@ Title: `The features behind the front end.`
 
 Body: `Shared product systems behind the client frontends.`
 
-The client-frontend examples sit in the next block, not in this paragraph. Kicker `CLIENT FRONTENDS`, title `Built around the product.`, note `Clients set the products, prices and the rest of the configuration themselves, so these frontends run without a developer.` Koala: `A bespoke frontend around the 3D sofa configurator, extended for the client, including WebGL features in Babylon.js.` Schenker: `A new Schenker configurator, written mostly from scratch in Stencil.js on parts of the Mimeeq product.` Links: `Koala configurator ↗` and `Schenker configurator ↗`. Koala images are the desktop and phone screenshots.
+The client-frontend examples sit in the next block, not in this paragraph. Kicker `CLIENT FRONTENDS`, title `Built around the product.` Koala, then Schenker underneath. Koala: `A bespoke frontend around the 3D sofa configurator, extended for the client, including WebGL features in Babylon.js.` Schenker: `A new configurator, written mostly from scratch in Stencil.js on parts of the Mimeeq product. The client sets products and prices, so it runs without a developer.` Links: `Koala configurator ↗` and `Schenker configurator ↗`. Koala uses only the desktop screenshot, with the dark top edge cropped off.
 
 Desktop capability line: `Translations · Trash & recovery · Revisions` / `Authentication refactor · Backend scripting`.
 

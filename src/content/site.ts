@@ -39,15 +39,9 @@ export const images = {
   },
   koalaDesktop: {
     src: '/images/koala-desktop.webp',
-    alt: 'Koala sofa configurator on a desktop',
+    alt: 'Koala sofa configurator',
     width: 1024,
-    height: 582,
-  },
-  koalaMobile: {
-    src: '/images/koala-mobile.webp',
-    alt: 'Koala sofa configurator on a phone',
-    width: 720,
-    height: 1393,
+    height: 580,
   },
 } as const;
 
@@ -151,7 +145,6 @@ export const site = {
       frontends: {
         kicker: 'CLIENT FRONTENDS',
         title: 'Built around the product.',
-        note: 'Clients set the products, prices and the rest of the configuration themselves, so these frontends run without a developer.',
         koala: {
           title: 'Koala',
           body: 'A bespoke frontend around the 3D sofa configurator, extended for the client, including WebGL features in Babylon.js.',
@@ -162,7 +155,7 @@ export const site = {
         },
         schenker: {
           title: 'Schenker',
-          body: 'A new Schenker configurator, written mostly from scratch in Stencil.js on parts of the Mimeeq product.',
+          body: 'A new configurator, written mostly from scratch in Stencil.js on parts of the Mimeeq product. The client sets products and prices, so it runs without a developer.',
           link: {
             label: 'Schenker configurator ↗',
             href: 'https://bestware.com/products/xmg-neo-16-m26?variantCode=10302826%3DConfig-b16%26Display-b7%26GPU-b4%26Prozessor-b1%26Memory-f21%26M2SSD1-n2%26M2SSD2-a1%26WiFi-a5%26Tastatursprache-a34%26OperatingSystem-b1%26Warranty-b1%26Garantie-a1%26Schnellreparatur-a1%26Sleeves-a1%26Taschen-a1%26Ruckscke-a1%26Trolley-a1%26GamingMouse-a1%26OfficeMouse-a1%26MechanicalKeyboard-a1%26MembraneKeyboard-a1%26Headsets-c1%26Banners-a2%26Stromkabel-a1%26USBCzuDP-a1%26MiniDPzuDisplayPort-a1%26Wasserkhlung-b1%26GamingController-a1%26TreiberUSBStick-b1%26Mauspad-a1%26ffnungstool-a1%26XMGFlaschenffnerkostenfrei-a1%26WindowsAnpassung-a1%26Logo-a1',
@@ -457,7 +450,7 @@ export const cv = {
         meta: 'Oct 2025 - Present | Remote',
         bullets: [
           'Built shared product systems: a translation system, a trash and recovery system, a revisions system, and a refactored authentication flow.',
-          'Delivered custom client frontends. For Koala, built a bespoke frontend around the 3D sofa configurator and extended it for the client, including WebGL features in Babylon.js. For Schenker, wrote a new configurator mostly from scratch in Stencil.js, on parts of the Mimeeq product. Clients set the products, prices and the rest of the configuration themselves, so these frontends run without a developer.',
+          'Delivered custom client frontends. For Koala, built a bespoke frontend around the 3D sofa configurator and extended it for the client, including WebGL features in Babylon.js. For Schenker, wrote a new configurator mostly from scratch in Stencil.js, on parts of the Mimeeq product. The client sets products and prices, so that frontend runs without a developer.',
           'Contributed small backend scripts alongside the product work.',
           'Worked in AI-assisted and agentic development workflows, contributed to improving them, and can apply that experience in product delivery.',
         ],
