@@ -14,34 +14,27 @@ import { cv } from '../src/content/site.ts';
 
 const PAGE_WIDTH = 595.28;
 const PAGE_HEIGHT = 841.89;
-const MARGIN_X = 50;
-const MARGIN_TOP = 42;
-const MARGIN_BOTTOM = 36;
-const CONTENT_WIDTH = PAGE_WIDTH - MARGIN_X * 2;
-const PORTRAIT_PT = 64;
-const NAME_SIZE = 16;
-const ROLE_SIZE = 11;
-const HEADER_SIZE = 9.5;
-const HEADING_SIZE = 11.5;
-const JOB_SIZE = 10;
-const META_SIZE = 9;
-const BODY_SIZE = 9;
-const PAGE_NUM_SIZE = 9;
-const BODY_LEADING = 11.4;
-const SECTION_GAP = 11;
-const HEADING_GAP = 4;
-const JOB_GAP = 8;
-const HEADER_GAP = 14;
+const CONTENT_X = 44;
+const CONTENT_RIGHT = 551;
+const CONTENT_WIDTH = CONTENT_RIGHT - CONTENT_X;
+const FOOTER_CLEARANCE = 44;
 const BULLET = '•';
 
-const REGULAR_FONT_PATHS = [
-  '/System/Library/Fonts/Supplemental/Arial.ttf',
-  '/Library/Fonts/Arial.ttf',
-];
-const BOLD_FONT_PATHS = [
-  '/System/Library/Fonts/Supplemental/Arial Bold.ttf',
-  '/Library/Fonts/Arial Bold.ttf',
-];
+const INK = [0.078, 0.129, 0.11] as const;
+const MINT = [0.384, 0.992, 0.737] as const;
+const DEEP = [0.071, 0.412, 0.365] as const;
+const MUTED = [0.325, 0.396, 0.353] as const;
+const PAPER = [0.957, 0.961, 0.941] as const;
+const LINE = [0.827, 0.863, 0.824] as const;
+const SOFT = [0.902, 0.922, 0.89] as const;
+
+const HEADING_SIZE = 13.5;
+const BODY_SIZE = 10.5;
+const BODY_LEADING = 14.4;
+const JOB_SIZE = 12.5;
+const META_SIZE = 9;
+
+type Rgb = readonly [number, number, number];
 
 type TtfTable = { offset: number; length: number };
 
@@ -61,17 +54,21 @@ type TtfFont = {
 type DrawOp =
   | {
       kind: 'text';
-      face: 'regular' | 'bold';
+      face: Face;
       size: number;
       x: number;
       y: number;
       text: string;
+      color: Rgb;
     }
+  | { kind: 'rect'; x: number; y: number; width: number; height: number; color: Rgb }
   | { kind: 'image'; x: number; y: number; width: number; height: number };
 
 type Cursor = { y: number };
 
-type Face = 'regular' | 'bold';
+type Face = 'body' | 'bodySemi' | 'display' | 'displayBold' | 'mono';
+
+type FontSet = Record<Face, TtfFont>;
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -246,6 +243,8 @@ const pdfNumber = (value: number) => {
   return text === '' || text === '-' ? '0' : text;
 };
 
+const pdfColor = (color: Rgb) => color.map(pdfNumber).join(' ');
+
 const hex4 = (value: number) => value.toString(16).toUpperCase().padStart(4, '0');
 
 const measure = (font: TtfFont, text: string, size: number) =>
@@ -291,279 +290,283 @@ const wrapText = (font: TtfFont, text: string, size: number, maxWidth: number): 
 
 const addLines = (
   ops: DrawOp[],
+  fonts: FontSet,
   face: Face,
   size: number,
   leading: number,
   x: number,
-  font: TtfFont,
   maxWidth: number,
   text: string,
   cursor: Cursor,
+  color: Rgb = INK,
 ) => {
-  wrapText(font, text, size, maxWidth).forEach((line) => {
-    ops.push({ kind: 'text', face, size, x, y: cursor.y, text: line });
+  wrapText(fonts[face], text, size, maxWidth).forEach((line) => {
+    ops.push({ kind: 'text', face, size, x, y: cursor.y, text: line, color });
     cursor.y -= leading;
   });
 };
 
 const addBullet = (
   ops: DrawOp[],
-  font: TtfFont,
-  size: number,
-  leading: number,
-  x: number,
-  maxWidth: number,
+  fonts: FontSet,
   text: string,
   cursor: Cursor,
 ) => {
+  const font = fonts.body;
   const marker = `${BULLET} `;
-  const indent = measure(font, marker, size);
-  const lines = wrapText(font, text, size, maxWidth - indent);
+  const indent = measure(font, marker, BODY_SIZE);
+  const lines = wrapText(font, text, BODY_SIZE, CONTENT_WIDTH - indent);
   lines.forEach((line, index) => {
     const isFirst = index === 0;
     ops.push({
       kind: 'text',
-      face: 'regular',
-      size,
-      x: isFirst ? x : x + indent,
+      face: 'body',
+      size: BODY_SIZE,
+      x: isFirst ? CONTENT_X : CONTENT_X + indent,
       y: cursor.y,
       text: isFirst ? `${marker}${line}` : line,
+      color: INK,
     });
-    cursor.y -= leading;
+    cursor.y -= BODY_LEADING;
+  });
+};
+
+/** Bold label, then the rest of the line in the body face. Later lines stay body. */
+const addLabeled = (ops: DrawOp[], fonts: FontSet, text: string, cursor: Cursor) => {
+  const splitAt = text.indexOf(':');
+  const label = splitAt >= 0 ? text.slice(0, splitAt + 1) : '';
+  const lines = wrapText(fonts.body, text, BODY_SIZE, CONTENT_WIDTH);
+  lines.forEach((line, index) => {
+    const startsWithLabel = index === 0 && label !== '' && line.startsWith(label);
+    if (!startsWithLabel) {
+      ops.push({
+        kind: 'text',
+        face: 'body',
+        size: BODY_SIZE,
+        x: CONTENT_X,
+        y: cursor.y,
+        text: line,
+        color: INK,
+      });
+    } else {
+      ops.push({
+        kind: 'text',
+        face: 'bodySemi',
+        size: BODY_SIZE,
+        x: CONTENT_X,
+        y: cursor.y,
+        text: label,
+        color: INK,
+      });
+      const rest = line.slice(label.length);
+      if (rest !== '') {
+        ops.push({
+          kind: 'text',
+          face: 'body',
+          size: BODY_SIZE,
+          x: CONTENT_X + measure(fonts.bodySemi, label, BODY_SIZE),
+          y: cursor.y,
+          text: rest,
+          color: INK,
+        });
+      }
+    }
+    cursor.y -= BODY_LEADING;
+  });
+};
+
+const addHeading = (ops: DrawOp[], fonts: FontSet, text: string, cursor: Cursor) => {
+  ops.push({
+    kind: 'text',
+    face: 'displayBold',
+    size: HEADING_SIZE,
+    x: CONTENT_X,
+    y: cursor.y,
+    text,
+    color: INK,
+  });
+  const accentX = CONTENT_X + measure(fonts.displayBold, text, HEADING_SIZE) + 14;
+  const ruleY = cursor.y + 3;
+  ops.push({ kind: 'rect', x: accentX, y: ruleY, width: 26, height: 2, color: MINT });
+  ops.push({
+    kind: 'rect',
+    x: accentX + 26,
+    y: ruleY,
+    width: CONTENT_RIGHT - (accentX + 26),
+    height: 1,
+    color: LINE,
+  });
+  cursor.y -= 22;
+};
+
+const addJobBreak = (ops: DrawOp[], cursor: Cursor) => {
+  cursor.y -= 6;
+  ops.push({
+    kind: 'rect',
+    x: CONTENT_X,
+    y: cursor.y,
+    width: CONTENT_WIDTH,
+    height: 1,
+    color: SOFT,
+  });
+  cursor.y -= 14;
+};
+
+const addFooter = (ops: DrawOp[], fonts: FontSet, pageNumber: string) => {
+  const tile = 18;
+  const tileY = 841.89 - 801 - tile;
+  ops.push({ kind: 'rect', x: CONTENT_X, y: tileY, width: tile, height: tile, color: INK });
+  const mark = '*';
+  const markSize = 13;
+  ops.push({
+    kind: 'text',
+    face: 'displayBold',
+    size: markSize,
+    x: CONTENT_X + (tile - measure(fonts.displayBold, mark, markSize)) / 2,
+    y: tileY + 3,
+    text: mark,
+    color: MINT,
+  });
+  ops.push({
+    kind: 'rect',
+    x: 75,
+    y: 841.89 - 810 - 1,
+    width: 426,
+    height: 1,
+    color: LINE,
+  });
+  ops.push({
+    kind: 'text',
+    face: 'mono',
+    size: 8.5,
+    x: CONTENT_RIGHT - measure(fonts.mono, pageNumber, 8.5),
+    y: 841.89 - 804 - 8.5,
+    text: pageNumber,
+    color: MUTED,
   });
 };
 
 const assertFits = (cursor: Cursor, label: string) => {
-  if (cursor.y < MARGIN_BOTTOM + 10)
+  if (cursor.y < FOOTER_CLEARANCE)
     throw new Error(`${label} overflowed the page (y=${cursor.y.toFixed(1)})`);
 };
 
-const pageNumberY = MARGIN_BOTTOM - 8;
+const baseline = (font: TtfFont, size: number, top: number) =>
+  PAGE_HEIGHT - top - (font.ascent * size) / font.unitsPerEm;
 
-const layoutPage1 = (regular: TtfFont, bold: TtfFont): DrawOp[] => {
+const addJobs = (ops: DrawOp[], fonts: FontSet, jobs: (typeof cv.experience.jobs)[number][], cursor: Cursor) => {
+  jobs.forEach((job, jobIndex) => {
+    addLines(ops, fonts, 'display', JOB_SIZE, 16, CONTENT_X, CONTENT_WIDTH, job.title, cursor);
+    addLines(ops, fonts, 'mono', META_SIZE, 14, CONTENT_X, CONTENT_WIDTH, job.meta, cursor, MUTED);
+    cursor.y -= 2;
+    job.bullets.forEach((bullet) => addBullet(ops, fonts, bullet, cursor));
+    if (jobIndex < jobs.length - 1) addJobBreak(ops, cursor);
+  });
+};
+
+const layoutPage1 = (fonts: FontSet): DrawOp[] => {
   const ops: DrawOp[] = [];
-  const cursor: Cursor = { y: PAGE_HEIGHT - MARGIN_TOP - PORTRAIT_PT };
-  ops.push({
-    kind: 'image',
-    x: MARGIN_X,
-    y: cursor.y,
-    width: PORTRAIT_PT,
-    height: PORTRAIT_PT,
-  });
-  cursor.y -= 12 + NAME_SIZE;
+  ops.push({ kind: 'rect', x: 0, y: PAGE_HEIGHT - 164, width: PAGE_WIDTH, height: 164, color: PAPER });
+  ops.push({ kind: 'rect', x: 0, y: PAGE_HEIGHT - 3, width: PAGE_WIDTH, height: 3, color: MINT });
+  ops.push({ kind: 'image', x: 461, y: PAGE_HEIGHT - 36 - 92, width: 92, height: 92 });
   ops.push({
     kind: 'text',
-    face: 'bold',
-    size: NAME_SIZE,
-    x: MARGIN_X,
-    y: cursor.y,
+    face: 'display',
+    size: 36,
+    x: CONTENT_X,
+    y: baseline(fonts.display, 36, 36),
     text: cv.name,
+    color: INK,
   });
-  cursor.y -= ROLE_SIZE + 6;
   ops.push({
     kind: 'text',
-    face: 'regular',
-    size: ROLE_SIZE,
-    x: MARGIN_X,
-    y: cursor.y,
+    face: 'display',
+    size: 12.5,
+    x: CONTENT_X,
+    y: baseline(fonts.display, 12.5, 86),
     text: cv.role,
+    color: DEEP,
   });
-  cursor.y -= HEADER_SIZE + 8;
-  addLines(
-    ops,
-    'regular',
-    HEADER_SIZE,
-    HEADER_SIZE + 3,
-    MARGIN_X,
-    regular,
-    CONTENT_WIDTH,
-    cv.header.locationLine,
-    cursor,
-  );
-  addLines(
-    ops,
-    'regular',
-    HEADER_SIZE,
-    HEADER_SIZE + 3,
-    MARGIN_X,
-    regular,
-    CONTENT_WIDTH,
-    cv.header.linksLine,
-    cursor,
-  );
-  cursor.y -= HEADER_GAP;
-
   ops.push({
     kind: 'text',
-    face: 'bold',
-    size: HEADING_SIZE,
-    x: MARGIN_X,
-    y: cursor.y,
-    text: cv.profile.heading,
+    face: 'mono',
+    size: 9,
+    x: CONTENT_X,
+    y: baseline(fonts.mono, 9, 116),
+    text: cv.header.locationLine,
+    color: INK,
   });
-  cursor.y -= HEADING_SIZE + HEADING_GAP;
-  addLines(
-    ops,
-    'regular',
-    BODY_SIZE,
-    BODY_LEADING,
-    MARGIN_X,
-    regular,
-    CONTENT_WIDTH,
-    cv.profile.body,
-    cursor,
+  ops.push({
+    kind: 'text',
+    face: 'mono',
+    size: 9,
+    x: CONTENT_X,
+    y: baseline(fonts.mono, 9, 133),
+    text: cv.header.linksLine,
+    color: INK,
+  });
+  ops.push({ kind: 'rect', x: CONTENT_X, y: PAGE_HEIGHT - 165, width: CONTENT_WIDTH, height: 1, color: LINE });
+
+  const cursor: Cursor = { y: baseline(fonts.displayBold, HEADING_SIZE, 181) };
+  addHeading(ops, fonts, cv.profile.heading, cursor);
+  addLines(ops, fonts, 'body', BODY_SIZE, BODY_LEADING, CONTENT_X, CONTENT_WIDTH, cv.profile.body, cursor);
+  cursor.y -= 8;
+  addHeading(ops, fonts, cv.technicalSkills.heading, cursor);
+  [cv.technicalSkills.frontend, cv.technicalSkills.backend, cv.technicalSkills.testing].forEach((line) =>
+    addLabeled(ops, fonts, line, cursor),
   );
-  cursor.y -= SECTION_GAP;
-
-  ops.push({
-    kind: 'text',
-    face: 'bold',
-    size: HEADING_SIZE,
-    x: MARGIN_X,
-    y: cursor.y,
-    text: cv.technicalSkills.heading,
-  });
-  cursor.y -= HEADING_SIZE + HEADING_GAP;
-  [cv.technicalSkills.frontend, cv.technicalSkills.backend, cv.technicalSkills.testing].forEach(
-    (line) => {
-      addLines(ops, 'regular', BODY_SIZE, BODY_LEADING, MARGIN_X, regular, CONTENT_WIDTH, line, cursor);
-    },
-  );
-  cursor.y -= SECTION_GAP;
-
-  ops.push({
-    kind: 'text',
-    face: 'bold',
-    size: HEADING_SIZE,
-    x: MARGIN_X,
-    y: cursor.y,
-    text: cv.experience.heading,
-  });
-  cursor.y -= HEADING_SIZE + HEADING_GAP;
-  cv.experience.jobs.slice(0, 2).forEach((job, jobIndex, jobs) => {
-    addLines(ops, 'bold', JOB_SIZE, JOB_SIZE + 3, MARGIN_X, bold, CONTENT_WIDTH, job.title, cursor);
-    addLines(ops, 'regular', META_SIZE, META_SIZE + 3, MARGIN_X, regular, CONTENT_WIDTH, job.meta, cursor);
-    cursor.y -= 1;
-    job.bullets.forEach((bullet) => {
-      addBullet(ops, regular, BODY_SIZE, BODY_LEADING, MARGIN_X, CONTENT_WIDTH, bullet, cursor);
-    });
-    if (jobIndex < jobs.length - 1) cursor.y -= JOB_GAP;
-  });
-
-  ops.push({
-    kind: 'text',
-    face: 'regular',
-    size: PAGE_NUM_SIZE,
-    x: (PAGE_WIDTH - measure(regular, cv.pageNumbers[0], PAGE_NUM_SIZE)) / 2,
-    y: pageNumberY,
-    text: cv.pageNumbers[0],
-  });
+  cursor.y -= 8;
+  addHeading(ops, fonts, cv.experience.heading, cursor);
+  addJobs(ops, fonts, cv.experience.jobs.slice(0, 2), cursor);
+  addFooter(ops, fonts, cv.pageNumbers[0]);
   assertFits(cursor, 'page 1');
   return ops;
 };
 
-const layoutPage2 = (regular: TtfFont, bold: TtfFont): DrawOp[] => {
+const layoutPage2 = (fonts: FontSet): DrawOp[] => {
   const ops: DrawOp[] = [];
-  const cursor: Cursor = { y: PAGE_HEIGHT - MARGIN_TOP - NAME_SIZE };
+  ops.push({ kind: 'rect', x: 0, y: PAGE_HEIGHT - 110, width: PAGE_WIDTH, height: 110, color: PAPER });
+  ops.push({ kind: 'rect', x: 0, y: PAGE_HEIGHT - 3, width: PAGE_WIDTH, height: 3, color: MINT });
   ops.push({
     kind: 'text',
-    face: 'bold',
-    size: NAME_SIZE,
-    x: MARGIN_X,
-    y: cursor.y,
+    face: 'display',
+    size: 22,
+    x: CONTENT_X,
+    y: baseline(fonts.display, 22, 34),
     text: cv.name,
+    color: INK,
   });
-  cursor.y -= ROLE_SIZE + 6;
   ops.push({
     kind: 'text',
-    face: 'regular',
-    size: ROLE_SIZE,
-    x: MARGIN_X,
-    y: cursor.y,
+    face: 'display',
+    size: 11.5,
+    x: CONTENT_X,
+    y: baseline(fonts.display, 11.5, 70),
     text: cv.role,
+    color: DEEP,
   });
-  cursor.y -= HEADER_GAP;
+  ops.push({ kind: 'rect', x: CONTENT_X, y: PAGE_HEIGHT - 111, width: CONTENT_WIDTH, height: 1, color: LINE });
 
-  ops.push({
-    kind: 'text',
-    face: 'bold',
-    size: HEADING_SIZE,
-    x: MARGIN_X,
-    y: cursor.y,
-    text: cv.experience.continuedHeading,
+  const cursor: Cursor = { y: baseline(fonts.displayBold, HEADING_SIZE, 128) };
+  addHeading(ops, fonts, cv.experience.continuedHeading, cursor);
+  addJobs(ops, fonts, cv.experience.jobs.slice(2), cursor);
+  cursor.y -= 10;
+  addHeading(ops, fonts, cv.selectedProjects.heading, cursor);
+  cv.selectedProjects.items.forEach((item) => addLabeled(ops, fonts, item, cursor));
+  cursor.y -= 8;
+  addHeading(ops, fonts, cv.education.heading, cursor);
+  cv.education.items.forEach((item) => {
+    if ('meta' in item) {
+      addLines(ops, fonts, 'display', JOB_SIZE, 16, CONTENT_X, CONTENT_WIDTH, item.title, cursor);
+      addLines(ops, fonts, 'mono', META_SIZE, 16, CONTENT_X, CONTENT_WIDTH, item.meta, cursor, MUTED);
+      return;
+    }
+    addLabeled(ops, fonts, item.title, cursor);
   });
-  cursor.y -= HEADING_SIZE + HEADING_GAP;
-  cv.experience.jobs.slice(2).forEach((job, jobIndex, jobs) => {
-    addLines(ops, 'bold', JOB_SIZE, JOB_SIZE + 3, MARGIN_X, bold, CONTENT_WIDTH, job.title, cursor);
-    addLines(ops, 'regular', META_SIZE, META_SIZE + 3, MARGIN_X, regular, CONTENT_WIDTH, job.meta, cursor);
-    cursor.y -= 1;
-    job.bullets.forEach((bullet) => {
-      addBullet(ops, regular, BODY_SIZE, BODY_LEADING, MARGIN_X, CONTENT_WIDTH, bullet, cursor);
-    });
-    if (jobIndex < jobs.length - 1) cursor.y -= JOB_GAP;
-  });
-  cursor.y -= SECTION_GAP;
-
-  ops.push({
-    kind: 'text',
-    face: 'bold',
-    size: HEADING_SIZE,
-    x: MARGIN_X,
-    y: cursor.y,
-    text: cv.selectedProjects.heading,
-  });
-  cursor.y -= HEADING_SIZE + HEADING_GAP;
-  cv.selectedProjects.items.forEach((item) => {
-    addBullet(ops, regular, BODY_SIZE, BODY_LEADING, MARGIN_X, CONTENT_WIDTH, item, cursor);
-  });
-  cursor.y -= SECTION_GAP;
-
-  ops.push({
-    kind: 'text',
-    face: 'bold',
-    size: HEADING_SIZE,
-    x: MARGIN_X,
-    y: cursor.y,
-    text: cv.education.heading,
-  });
-  cursor.y -= HEADING_SIZE + HEADING_GAP;
-  cv.education.items.forEach((item, itemIndex, items) => {
-    addLines(ops, 'bold', JOB_SIZE, JOB_SIZE + 3, MARGIN_X, bold, CONTENT_WIDTH, item.title, cursor);
-    if ('meta' in item)
-      addLines(ops, 'regular', META_SIZE, META_SIZE + 3, MARGIN_X, regular, CONTENT_WIDTH, item.meta, cursor);
-    if (itemIndex < items.length - 1) cursor.y -= 4;
-  });
-  cursor.y -= SECTION_GAP;
-
-  ops.push({
-    kind: 'text',
-    face: 'bold',
-    size: HEADING_SIZE,
-    x: MARGIN_X,
-    y: cursor.y,
-    text: cv.languages.heading,
-  });
-  cursor.y -= HEADING_SIZE + HEADING_GAP;
-  addLines(
-    ops,
-    'regular',
-    BODY_SIZE,
-    BODY_LEADING,
-    MARGIN_X,
-    regular,
-    CONTENT_WIDTH,
-    cv.languages.body,
-    cursor,
-  );
-
-  ops.push({
-    kind: 'text',
-    face: 'regular',
-    size: PAGE_NUM_SIZE,
-    x: (PAGE_WIDTH - measure(regular, cv.pageNumbers[1], PAGE_NUM_SIZE)) / 2,
-    y: pageNumberY,
-    text: cv.pageNumbers[1],
-  });
+  cursor.y -= 8;
+  addHeading(ops, fonts, cv.languages.heading, cursor);
+  addLines(ops, fonts, 'body', BODY_SIZE, BODY_LEADING, CONTENT_X, CONTENT_WIDTH, cv.languages.body, cursor);
+  addFooter(ops, fonts, cv.pageNumbers[1]);
   assertFits(cursor, 'page 2');
   return ops;
 };
@@ -637,11 +640,18 @@ const toUnicodeCmap = (gidToCode: Map<number, number>) => {
 
 const latin1 = (text: string) => Buffer.from(text, 'latin1');
 
+const FACE_TAG: Record<Face, string> = {
+  body: 'Body',
+  bodySemi: 'BodySemi',
+  display: 'Display',
+  displayBold: 'DisplayBold',
+  mono: 'Mono',
+};
+
 const buildPdf = (
   page1: DrawOp[],
   page2: DrawOp[],
-  regular: TtfFont,
-  bold: TtfFont,
+  fonts: FontSet,
   image: { data: Buffer; width: number; height: number },
 ) => {
   const objects: Buffer[] = [];
@@ -679,8 +689,13 @@ const buildPdf = (
   };
 
   const allOps = [...page1, ...page2];
-  const regularId = embedFont(regular, collectGidMap(allOps, 'regular', regular), 80);
-  const boldId = embedFont(bold, collectGidMap(allOps, 'bold', bold), 120);
+  const fontIds = {
+    body: embedFont(fonts.body, collectGidMap(allOps, 'body', fonts.body), 80),
+    bodySemi: embedFont(fonts.bodySemi, collectGidMap(allOps, 'bodySemi', fonts.bodySemi), 110),
+    display: embedFont(fonts.display, collectGidMap(allOps, 'display', fonts.display), 90),
+    displayBold: embedFont(fonts.displayBold, collectGidMap(allOps, 'displayBold', fonts.displayBold), 130),
+    mono: embedFont(fonts.mono, collectGidMap(allOps, 'mono', fonts.mono), 70),
+  };
 
   const imageCompressed = deflateSync(image.data, { level: 9 });
   const imageId = addStream(
@@ -688,9 +703,15 @@ const buildPdf = (
     imageCompressed,
   );
 
-  const pageStream = (ops: DrawOp[], fonts: TtfFont[]) => {
-    const chunks: string[] = ['0 g'];
+  const pageStream = (ops: DrawOp[]) => {
+    const chunks: string[] = [];
     ops.forEach((op) => {
+      if (op.kind === 'rect') {
+        chunks.push(
+          `${pdfColor(op.color)} rg ${pdfNumber(op.x)} ${pdfNumber(op.y)} ${pdfNumber(op.width)} ${pdfNumber(op.height)} re f`,
+        );
+        return;
+      }
       if (op.kind === 'image') {
         chunks.push(
           `q ${pdfNumber(op.width)} 0 0 ${pdfNumber(op.height)} ${pdfNumber(op.x)} ${pdfNumber(op.y)} cm /Im1 Do Q`,
@@ -698,21 +719,22 @@ const buildPdf = (
         return;
       }
       if (op.text === '') return;
-      const font = op.face === 'regular' ? fonts[0] : fonts[1];
-      const fontTag = op.face === 'regular' ? 'R' : 'B';
       chunks.push(
-        `BT /${fontTag} ${pdfNumber(op.size)} Tf 1 0 0 1 ${pdfNumber(op.x)} ${pdfNumber(op.y)} Tm <${gidHex(font, op.text)}> Tj ET`,
+        `${pdfColor(op.color)} rg BT /${FACE_TAG[op.face]} ${pdfNumber(op.size)} Tf 1 0 0 1 ${pdfNumber(op.x)} ${pdfNumber(op.y)} Tm <${gidHex(fonts[op.face], op.text)}> Tj ET`,
       );
     });
     const data = deflateSync(latin1(chunks.join('\n')), { level: 9 });
     return addStream(`<< /Length ${data.length} /Filter /FlateDecode >>`, data);
   };
 
-  const content1 = pageStream(page1, [regular, bold]);
-  const content2 = pageStream(page2, [regular, bold]);
+  const content1 = pageStream(page1);
+  const content2 = pageStream(page2);
+  const fontResources = (Object.keys(FACE_TAG) as Face[])
+    .map((face) => `/${FACE_TAG[face]} ${fontIds[face]} 0 R`)
+    .join(' ');
 
-  const resources1 = `<< /Font << /R ${regularId} 0 R /B ${boldId} 0 R >> /XObject << /Im1 ${imageId} 0 R >> >>`;
-  const resources2 = `<< /Font << /R ${regularId} 0 R /B ${boldId} 0 R >> >>`;
+  const resources1 = `<< /Font << ${fontResources} >> /XObject << /Im1 ${imageId} 0 R >> >>`;
+  const resources2 = `<< /Font << ${fontResources} >> >>`;
   const media = `[0 0 ${pdfNumber(PAGE_WIDTH)} ${pdfNumber(PAGE_HEIGHT)}]`;
 
   const pagesId = objects.length + 3;
@@ -748,24 +770,47 @@ const buildPdf = (
   return Buffer.concat([...parts, xref, trailer]);
 };
 
+const fontFile = (name: string) => path.join(repoRoot, 'scripts', 'fonts', name);
+
+const roundedSvg = (size: number, radius: number, fill: string) =>
+  Buffer.from(
+    `<svg width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${radius}" fill="${fill}"/></svg>`,
+  );
+
 const main = async () => {
-  const regular = parseTtf(findFont(REGULAR_FONT_PATHS), 'Arial');
-  const bold = parseTtf(findFont(BOLD_FONT_PATHS), 'Arial-Bold');
-  if (regular.glyphId(0x0119) === 0) throw new Error('Arial is missing ę');
+  const fonts: FontSet = {
+    body: parseTtf(fontFile('Inter-Regular.ttf'), 'Inter-Regular'),
+    bodySemi: parseTtf(fontFile('Inter-SemiBold.ttf'), 'Inter-SemiBold'),
+    display: parseTtf(fontFile('SpaceGrotesk-Medium.ttf'), 'SpaceGrotesk-Medium'),
+    displayBold: parseTtf(fontFile('SpaceGrotesk-Bold.ttf'), 'SpaceGrotesk-Bold'),
+    mono: parseTtf(fontFile('IBMPlexMono-Regular.ttf'), 'IBMPlexMono-Regular'),
+  };
+  (Object.keys(fonts) as Face[]).forEach((face) => {
+    if (fonts[face].glyphId(0x0119) === 0) throw new Error(`${face} is missing ę`);
+  });
 
   const portraitPath = path.join(repoRoot, 'public', ...cv.portrait.src.replace(/^\//, '').split('/'));
-  const raw = await sharp(portraitPath).removeAlpha().toColorspace('srgb').raw().toBuffer({
-    resolveWithObject: true,
-  });
-  if (raw.info.channels !== 3)
-    throw new Error(`Expected RGB portrait, got ${raw.info.channels} channels`);
+  const photo = await sharp(portraitPath).resize(88, 88, { fit: 'cover' }).png().toBuffer();
+  const clipped = await sharp(photo)
+    .composite([{ input: roundedSvg(88, 6, '#ffffff'), blend: 'dest-in' }])
+    .png()
+    .toBuffer();
+  const framed = await sharp(roundedSvg(92, 8, '#62fdbc'))
+    .composite([{ input: clipped, left: 2, top: 2 }])
+    .flatten({ background: '#f4f5f0' })
+    .removeAlpha()
+    .toColorspace('srgb')
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  if (framed.info.channels !== 3)
+    throw new Error(`Expected RGB portrait, got ${framed.info.channels} channels`);
 
-  const page1 = layoutPage1(regular, bold);
-  const page2 = layoutPage2(regular, bold);
-  const pdf = buildPdf(page1, page2, regular, bold, {
-    data: raw.data,
-    width: raw.info.width,
-    height: raw.info.height,
+  const page1 = layoutPage1(fonts);
+  const page2 = layoutPage2(fonts);
+  const pdf = buildPdf(page1, page2, fonts, {
+    data: framed.data,
+    width: framed.info.width,
+    height: framed.info.height,
   });
   const outPath = path.join(repoRoot, 'public', 'cv.pdf');
   writeFileSync(outPath, pdf);

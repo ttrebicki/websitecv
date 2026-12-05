@@ -212,7 +212,7 @@ Client-work heading fades up from 12px. Each case study rises from 24px, oversho
 
 ## CV, `/cv.pdf`
 
-Two-page, single-column, selectable text. Portrait only on page 1. No rating bars, sidebars, or tables. Page numbers `1 / 2` and `2 / 2`.
+Two-page, single-column, selectable text. Page 1 has a paper header, a mint top bar, the name on the left and the portrait on the right. Page 2 repeats the name and role in a shorter header. Section headings have a mint dash and a gray rule. The footer is a mint asterisk on an ink tile, a rule, and the page number at the right. No rating bars, sidebars, or tables. Page numbers `1 / 2` and `2 / 2`.
 
 Header: `Tomasz Trębicki`, `Full-stack TypeScript Developer (frontend focus)`, `Warsaw, Poland | ttrebicki.work@gmail.com | +48 519 767 459`, `hmm.cool | linkedin.com/in/ttrebicki | github.com/ttrebicki`.
 

@@ -10,7 +10,7 @@ export const siteUrl = configuredSiteUrl.replace(/\/$/, '');
 export const siteTitle = 'Tomasz Trębicki';
 
 /** New query so a browser cannot reuse a CV saved under the bare /cv.pdf address. */
-export const cvHref = '/cv.pdf?v=8f94b13';
+export const cvHref = '/cv.pdf?v=layout';
 
 export const heroLead =
   'I’m Tomasz. I turn complex product problems into thoughtful interfaces—and find better ways to build them.';
