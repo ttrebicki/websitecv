@@ -206,7 +206,7 @@ Headline rises 14px and settles. The asterisk turns, overshoots, and settles in 
 
 Two-page, single-column, selectable text. Portrait only on page 1. No rating bars, sidebars, or tables. Page numbers `1 / 2` and `2 / 2`.
 
-Header: `Tomasz Trębicki`, `Full-stack TypeScript Developer (frontend focus)`, `Warsaw, Poland | ttrebicki.work@gmail.com | +48 519 767 459`, `hmmmm.cool | linkedin.com/in/ttrebicki | github.com/ttrebicki`.
+Header: `Tomasz Trębicki`, `Full-stack TypeScript Developer (frontend focus)`, `Warsaw, Poland | ttrebicki.work@gmail.com | +48 519 767 459`, `hmm.cool | linkedin.com/in/ttrebicki | github.com/ttrebicki`.
 
 Page 2 repeats the name and role only.
 
@@ -226,9 +226,9 @@ Page 2 repeats the name and role only.
 
 `Front-end Developer | Mimeeq` — `Oct 2025 - Present | Remote`
 
-- `Build custom client frontends and product features, including a product translation system, a trash and recovery system, and a revisions system. Responsibilities span client-specific interfaces and shared product capabilities.`
-- `Refactor authentication and contribute simple backend scripts alongside frontend delivery.`
-- `Use AI-assisted coding to accelerate development; orchestrate and review multi-agent coding work, checking proposed changes before integrating them. Treat generated code as work to review, not as an automatically accepted result.`
+- `Built custom client frontends and product features, including a product translation system, a trash and recovery system, and a revisions system. Responsibilities spanned client-specific interfaces and shared product capabilities.`
+- `Refactored authentication and contributed simple backend scripts alongside frontend delivery.`
+- `Used AI-assisted coding to accelerate development; orchestrated and reviewed multi-agent coding work, checking proposed changes before integrating them. Treated generated code as work to review, not as an automatically accepted result.`
 
 `Front End / Full Stack Developer | Going / Empik Bilety` — `Apr 2021 - Oct 2025`
 
@@ -241,7 +241,7 @@ Page 2 repeats the name and role only.
 
 `Freelance Front-end Developer` — `Jan 2020 - Present | Warsaw, Poland`
 
-- `Build ecommerce, content and affiliate marketing websites with WordPress and Shoper, translating client requirements into practical website implementations. This ongoing freelance work complements product development with projects centered on selling, publishing and affiliate content.`
+- `Built ecommerce, content and affiliate marketing websites with WordPress and Shoper, translating client requirements into practical website implementations. This ongoing freelance work complemented product development with projects centered on selling, publishing and affiliate content.`
 
 `PM / UI Designer / QA | Going` — `Sep 2020 - Apr 2021`
 
