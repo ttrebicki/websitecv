@@ -33,28 +33,21 @@ const headlineRise = keyframes`
   }
 `;
 
-/**
- * Asterisk turns, overshoots, and settles in 1.6s.
- * Keyframe times map the 2s Figma timeline (settle at 0.8) onto that 1.6s window.
- */
+/** The mark keeps turning. A full turn is slow so it does not feel like a spinner. */
 const asteriskTurn = keyframes`
-  0% {
-    transform: rotate(0deg);
-    animation-timing-function: ease-in-out;
+  to {
+    transform: rotate(360deg);
+  }
+`;
+
+/** Same rainbow as the headline, looped so the ends match. */
+const asteriskRainbow = keyframes`
+  from {
+    background-position: 0% 50%;
   }
 
-  40.625% {
-    transform: rotate(65deg);
-    animation-timing-function: ease-out;
-  }
-
-  71.875% {
-    transform: rotate(-8deg);
-    animation-timing-function: ease-out;
-  }
-
-  100% {
-    transform: rotate(0deg);
+  to {
+    background-position: 100% 50%;
   }
 `;
 
@@ -222,8 +215,28 @@ export const Asterisk = styled.span`
   font-weight: 700;
   line-height: 1;
   transform-origin: 50% 50%;
-  animation: ${asteriskTurn} 1.6s 1 both;
+  background-image: linear-gradient(
+    90deg,
+    #ff5a5a,
+    #ffb020,
+    #ffe14a,
+    #3dff8a,
+    #3dc9ff,
+    #8a6dff,
+    #ff4d9a,
+    #ff5a5a
+  );
+  background-size: 220% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: ${asteriskTurn} 12s linear infinite, ${asteriskRainbow} 3.6s linear infinite;
   ${restMotion}
+
+  @media (prefers-reduced-motion: reduce) {
+    color: var(--ink);
+    background-image: none;
+  }
 `;
 
 export const Aside = styled.div`

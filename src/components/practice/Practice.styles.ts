@@ -101,11 +101,16 @@ export const Steps = styled.ol`
 export const Step = styled.li`
   margin: 0;
   padding-top: ${fluid(26, 24)};
+  padding-bottom: ${fluid(26, 24)};
   border-top: 1px solid var(--stage-line);
   display: grid;
   grid-template-columns: ${fluid(40, 48)} minmax(0, 1fr);
   column-gap: ${fluid(3, 0)};
   row-gap: ${fluid(8, 11)};
+
+  ${DESKTOP} {
+    padding-bottom: 0;
+  }
 `;
 
 export const StepNumber = styled.span`

@@ -1,6 +1,5 @@
 import { images, site } from '@/content/site';
 import {
-  Caption,
   Copy,
   Figure,
   Kicker,
@@ -24,7 +23,6 @@ export const About = () => (
         width={portrait.width}
         height={portrait.height}
       />
-      <Caption>{about.caption}</Caption>
     </Figure>
     <Copy>
       <Title>{about.title}</Title>

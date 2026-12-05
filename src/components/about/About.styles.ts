@@ -63,15 +63,6 @@ export const Portrait = styled.img`
   border-radius: ${fluid(8, 10)};
 `;
 
-export const Caption = styled.figcaption`
-  margin: 0;
-  font-family: var(--font-mono);
-  font-weight: 400;
-  font-size: ${fluid(10, 11)};
-  line-height: ${fluid(14.5, 15.95)};
-  color: var(--muted);
-`;
-
 export const Copy = styled.div`
   grid-area: copy;
 `;

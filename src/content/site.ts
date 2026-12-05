@@ -217,7 +217,7 @@ export const site = {
     kicker: '02 / HOW I WORK',
     title: 'More leverage.',
     titleEnd: 'Same accountability.',
-    body: 'I combine AI-assisted development with agentic workflows. Clear scope, parallel work and human review stay part of the process.',
+    body: 'I have experience in both AI-assisted development and agentic workflows. Clear scope and human review stay part of the process, so the work stays under human control.',
     asides: {
       desktop: ['AI-ASSISTED. AGENTIC.', 'HUMAN-REVIEWED.'],
       mobile: null,
@@ -251,7 +251,6 @@ export const site = {
       'I started with people, not frameworks. A background in cultural anthropology and UX research still shapes how I build: ask better questions, understand the context, then make the interface clear.',
       'From CMS operations and QA to design and development, I’ve seen how software works on both sides of the screen. Today, I bring that perspective to product engineering at Mimeeq.',
     ],
-    caption: 'TOMASZ TRĘBICKI / WARSAW',
     image: images.portrait,
   },
   toolkit: {

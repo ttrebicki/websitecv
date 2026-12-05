@@ -115,7 +115,7 @@ Desktop joins those two with `·` on one line. Mobile stacks them. They are not 
 
 `More leverage.` / `Same accountability.`
 
-`I combine AI-assisted development with agentic workflows. Clear scope, parallel work and human review stay part of the process.`
+`I have experience in both AI-assisted development and agentic workflows. Clear scope and human review stay part of the process, so the work stays under human control.`
 
 Desktop only: `AI-ASSISTED. AGENTIC.` / `HUMAN-REVIEWED.`
 
@@ -138,8 +138,6 @@ Mobile body: `Inspect changes, test the behavior, and own the result.`
 `I started with people, not frameworks. A background in cultural anthropology and UX research still shapes how I build: ask better questions, understand the context, then make the interface clear.`
 
 `From CMS operations and QA to design and development, I’ve seen how software works on both sides of the screen. Today, I bring that perspective to product engineering at Mimeeq.`
-
-`TOMASZ TRĘBICKI / WARSAW`
 
 Portrait layer on mobile: `Portrait of Tomasz`. Accessible name, not painted: `Tomasz Trębicki`.
 
