@@ -551,9 +551,6 @@ const layoutPage2 = (fonts: FontSet): DrawOp[] => {
   addHeading(ops, fonts, cv.experience.continuedHeading, cursor);
   addJobs(ops, fonts, cv.experience.jobs.slice(2), cursor);
   cursor.y -= 10;
-  addHeading(ops, fonts, cv.selectedProjects.heading, cursor);
-  cv.selectedProjects.items.forEach((item) => addLabeled(ops, fonts, item, cursor));
-  cursor.y -= 8;
   addHeading(ops, fonts, cv.education.heading, cursor);
   cv.education.items.forEach((item) => {
     if ('meta' in item) {

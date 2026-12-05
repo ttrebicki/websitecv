@@ -10,7 +10,7 @@ export const siteUrl = configuredSiteUrl.replace(/\/$/, '');
 export const siteTitle = 'Tomasz Trębicki';
 
 /** New query so a browser cannot reuse a CV saved under the bare /cv.pdf address. */
-export const cvHref = '/cv.pdf?v=layout';
+export const cvHref = '/cv.pdf?v=no-projects';
 
 export const heroLead =
   'I’m Tomasz. I turn complex product problems into thoughtful interfaces—and find better ways to build them.';
@@ -526,14 +526,6 @@ export const cv = {
           'Conducted qualitative research into circular-economy furniture leasing, created sustainability content featuring a CGI news anchor, and contributed to FUTURO workshop cards.',
         ],
       },
-    ],
-  },
-  selectedProjects: {
-    heading: 'Selected Projects',
-    items: [
-      'simple-ecommerce: Next.js ecommerce project using Stripe, Firebase Authentication, Zustand and Tailwind CSS, with server-side rendering. Combines server-rendered pages with client-side state, authentication and payment integration.',
-      'Partner profile: Next.js and Strapi implementation with composable content blocks, originally used for Winiary and SBM. Those original implementations were later replaced; current sites are not presented as my work.',
-      'Going app: Contributed to the React Native and Expo application as part of the Going / Empik Bilety developer role, alongside React and TypeScript web development.',
     ],
   },
   education: {

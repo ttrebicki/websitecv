@@ -84,7 +84,7 @@ File owner: cv.
 
 Owned: `scripts/build-cv.tsx`, `public/cv.pdf`.
 
-Acceptance: `public/cv.pdf` has two pages in a single column. Extracted text contains `1 / 2` and `2 / 2` and every CV string in the content map, including Profile, Technical Skills, Experience, Experience Continued, Selected Projects, Education and Certifications, Languages, and each bullet. The file is text, not a bitmap of the Figma frame. The CV portrait from `public/images/cv-portrait.webp` is on page 1 only. Page 2 has no portrait. Page 2 repeats `Tomasz Trębicki` and `Full-stack TypeScript Developer (frontend focus)` only: no phone, no links, and no street header. The site portrait is not the CV image. There is no second column, table, sidebar, or rating bar. The motivational letter is not in the PDF and is not linked.
+Acceptance: `public/cv.pdf` has two pages in a single column. Extracted text contains `1 / 2` and `2 / 2` and every CV string in the content map, including Profile, Technical Skills, Experience, Experience Continued, Education and Certifications, Languages, and each bullet. The PDF has no Selected Projects section. The file is text, not a bitmap of the Figma frame. The CV portrait from `public/images/cv-portrait.webp` is on page 1 only. Page 2 has no portrait. Page 2 repeats `Tomasz Trębicki` and `Full-stack TypeScript Developer (frontend focus)` only: no phone, no links, and no street header. The site portrait is not the CV image. There is no second column, table, sidebar, or rating bar. The motivational letter is not in the PDF and is not linked.
 
 ## Milestone compose
 
