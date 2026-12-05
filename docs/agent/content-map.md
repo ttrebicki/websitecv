@@ -61,7 +61,7 @@ Desktop kicker `01 / MIMEEQ` and date `2025 — NOW`. Mobile kicker `01 / MIMEEQ
 
 Title: `The features behind the front end.`
 
-Body: `Custom client interfaces and the systems that make a visual product platform work. For Koala, a bespoke frontend around the 3D sofa configurator, extended for the client, including WebGL features in Babylon.js.`
+Body: `Custom client interfaces and the systems that make a visual product platform work. For Koala, a bespoke frontend around the 3D sofa configurator, extended for the client, including WebGL features in Babylon.js. For Bestware, a new XMG laptop configurator, written mostly from scratch in Stencil.js on parts of the Mimeeq product.`
 
 Desktop capability line: `Translations · Trash & recovery · Revisions` / `Authentication refactor · Backend scripting`.
 
@@ -69,7 +69,7 @@ Mobile capability lines: `Translations · Trash & recovery` / `Revisions · Auth
 
 Desktop role: `MY ROLE` / `Front-end development / product features`. Mobile role line: `FRONT-END / PRODUCT FEATURES`.
 
-Link, both: `Explore Mimeeq ↗` → `https://mimeeq.com/`. Example, both: `Koala configurator ↗` → the live Koala Tamarama sofa configurator.
+Link, both: `Explore Mimeeq ↗` → `https://mimeeq.com/`. Examples, both: `Koala configurator ↗` and `XMG configurator ↗`.
 
 Desktop diagram caption: `ILLUSTRATIVE WORKFLOW / NOT A PRODUCT SCREENSHOT`. Mobile caption: `ILLUSTRATIVE WORKFLOW`.
 
@@ -225,7 +225,7 @@ Page 2 repeats the name and role only.
 `Front-end Developer | Mimeeq` — `Oct 2025 - Present | Remote`
 
 - `Built shared product systems: a translation system, a trash and recovery system, a revisions system, and a refactored authentication flow.`
-- `Delivered custom client frontends. For Koala, built a bespoke frontend around the 3D sofa configurator and extended it for the client, including WebGL features in Babylon.js.`
+- `Delivered custom client frontends. For Koala, built a bespoke frontend around the 3D sofa configurator and extended it for the client, including WebGL features in Babylon.js. For Bestware, wrote a new XMG laptop configurator mostly from scratch in Stencil.js, on parts of the Mimeeq product.`
 - `Contributed small backend scripts alongside the product work.`
 - `Worked in AI-assisted and agentic development workflows, contributed to improving them, and can apply that experience in product delivery.`
 
