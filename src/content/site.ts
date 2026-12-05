@@ -421,8 +421,9 @@ export const cv = {
         title: 'Front-end Developer | Mimeeq',
         meta: 'Oct 2025 - Present | Remote',
         bullets: [
-          'Built shared product systems: a translation system, a trash and recovery system, and a revisions system.',
-          'Delivered custom client frontends, refactored authentication, and contributed small backend scripts alongside the interface work.',
+          'Built shared product systems: a translation system, a trash and recovery system, a revisions system, and a refactored authentication flow.',
+          'Delivered custom client frontends.',
+          'Contributed small backend scripts alongside the product work.',
           'Used AI-assisted development to move faster, and reviewed every generated change before integrating it.',
         ],
       },
