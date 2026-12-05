@@ -424,7 +424,7 @@ export const cv = {
           'Built shared product systems: a translation system, a trash and recovery system, a revisions system, and a refactored authentication flow.',
           'Delivered custom client frontends.',
           'Contributed small backend scripts alongside the product work.',
-          'Used AI-assisted development to move faster, and reviewed every generated change before integrating it.',
+          'Worked in AI-assisted and agentic development workflows as part of day-to-day product delivery.',
         ],
       },
       {
