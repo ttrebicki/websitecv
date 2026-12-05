@@ -113,7 +113,7 @@ export const site = {
         mobile: null,
       },
       title: 'The features behind the front end.',
-      body: 'Custom client interfaces and the systems that make a visual product platform work. For Koala, a bespoke frontend around the 3D sofa configurator, extended for the client, including WebGL features in Babylon.js. For Bestware, a new XMG laptop configurator, written mostly from scratch in Stencil.js on parts of the Mimeeq product.',
+      body: 'Custom client interfaces and the systems that make a visual product platform work. For Koala, a bespoke frontend around the 3D sofa configurator, extended for the client, including WebGL features in Babylon.js. For Bestware, a new XMG laptop configurator, written mostly from scratch in Stencil.js on parts of the Mimeeq product. Clients set the products, prices and the rest of the configuration themselves, so these frontends run without a developer.',
       capabilities: {
         desktop: [
           'Translations · Trash & recovery · Revisions',
@@ -434,7 +434,7 @@ export const cv = {
         meta: 'Oct 2025 - Present | Remote',
         bullets: [
           'Built shared product systems: a translation system, a trash and recovery system, a revisions system, and a refactored authentication flow.',
-          'Delivered custom client frontends. For Koala, built a bespoke frontend around the 3D sofa configurator and extended it for the client, including WebGL features in Babylon.js. For Bestware, wrote a new XMG laptop configurator mostly from scratch in Stencil.js, on parts of the Mimeeq product.',
+          'Delivered custom client frontends. For Koala, built a bespoke frontend around the 3D sofa configurator and extended it for the client, including WebGL features in Babylon.js. For Bestware, wrote a new XMG laptop configurator mostly from scratch in Stencil.js, on parts of the Mimeeq product. Clients set the products, prices and the rest of the configuration themselves, so these frontends run without a developer.',
           'Contributed small backend scripts alongside the product work.',
           'Worked in AI-assisted and agentic development workflows, contributed to improving them, and can apply that experience in product delivery.',
         ],
